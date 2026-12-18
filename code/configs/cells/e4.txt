@@ -1,0 +1,5 @@
+# E4: dose-response targets, O1 eps 4 and O3 eps 4
+MAIN noise O1 4
+MAIN pgd O1 4
+MAIN noise O3 4
+MAIN pgd O3 4

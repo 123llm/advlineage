@@ -1,0 +1,11 @@
+# E1/E2: noise controls and PGD (T: O1 100, O2 100, O3 300)
+MAIN noise O1 2
+MAIN noise O1 4
+MAIN noise O1 8
+MAIN noise O2 4
+MAIN noise O3 4
+MAIN pgd O1 4
+MAIN pgd O1 2
+MAIN pgd O2 4
+MAIN pgd O3 4
+MAIN pgd O1 8

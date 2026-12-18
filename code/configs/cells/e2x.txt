@@ -1,0 +1,5 @@
+# E2: O3 at eps 2 and 8 (R0 and R1 targets; T = 300)
+MAIN noise O3 2
+MAIN noise O3 8
+MAIN pgd O3 2
+MAIN pgd O3 8

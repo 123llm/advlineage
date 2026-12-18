@@ -1,0 +1,13 @@
+# E5: methods by attacker knowledge, O1 eps 2 (main) and O2 eps 4
+MAIN lgv O1 2
+MAIN dpa_r O1 2
+MAIN mi_di O1 2
+MAIN rna O1 2
+MAIN sea_fts O1 2
+MAIN pla O1 2
+MAIN lgv O2 4
+MAIN dpa_r O2 4
+MAIN mi_di O2 4
+MAIN rna O2 4
+MAIN sea_fts O2 4
+MAIN pla O2 4

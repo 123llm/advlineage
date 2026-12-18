@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+venv/
+adv/
+ckpt/
+logs/
+results/
+data_index/*.jsonl
+data_index/images/

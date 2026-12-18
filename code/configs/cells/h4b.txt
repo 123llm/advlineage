@@ -1,0 +1,4 @@
+# H4b (protocol 1): the E7 test endpoints under the PGD files of both white-box sources, O1 eps 4,
+# so that 'surrogate chosen by attribution' and 'surrogate chosen at random' can be compared on the same endpoints
+MAIN noise O1 4
+MAIN pgd O1 4

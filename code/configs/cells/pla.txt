@@ -1,0 +1,4 @@
+# PLA's two cells only, for the re-run at the searched beta = 1e-5 (docs/pilot_report.md §9.4, decisions D33).
+# Same two lines as in e5.txt; every other method in that file keeps the records it already has.
+MAIN pla O1 2
+MAIN pla O2 4

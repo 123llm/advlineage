@@ -1,0 +1,31 @@
+# Hugging Face repository of every model key (for downloading copies on other machines through hf-mirror).
+# After a download, every weight file is compared by md5 with the local copy (scripts/px/md5_models.sh); a model
+# whose files differ from the local copy is not used until the difference is explained.
+# null = no identical public repository (the local copy is a conversion): upload from the local machine.
+qwen25vl_7b: Qwen/Qwen2.5-VL-7B-Instruct
+vlaa_thinker_7b: UCSC-VLAA/VLAA-Thinker-Qwen2.5VL-7B
+deepeyes_7b: ChenShawn/DeepEyes-7B
+pixelreasoner_7b: TIGER-Lab/PixelReasoner-RL-v1
+minio3_7b: Mini-o3/Mini-o3-7B-v1
+visionr1_7b: Osilly/Vision-R1-7B
+qwen25vl_3b: Qwen/Qwen2.5-VL-3B-Instruct
+qwen2vl_7b: Qwen/Qwen2-VL-7B-Instruct
+qwen3vl_4b_instruct: Qwen/Qwen3-VL-4B-Instruct
+qwen3vl_4b_thinking: Qwen/Qwen3-VL-4B-Thinking
+qwen3vl_8b_instruct: Qwen/Qwen3-VL-8B-Instruct
+qwen3vl_8b_thinking: Qwen/Qwen3-VL-8B-Thinking
+internvl25_8b: OpenGVLab/InternVL2_5-8B
+internvl3_8b: OpenGVLab/InternVL3-8B
+llava15_7b: llava-hf/llava-1.5-7b-hf
+geochat_7b: null
+glm41v_9b_thinking: zai-org/GLM-4.1V-9B-Thinking
+instructblip_vicuna_7b: Salesforce/instructblip-vicuna-7b
+# supplementary public descendants (D10)
+olmocr2_7b: allenai/olmOCR-2-7B-1025
+huatuo_vision_7b: FreedomIntelligence/HuatuoGPT-Vision-7B-Qwen2.5VL
+xreasoner_7b: microsoft/X-Reasoner-7B
+jedi_7b: xlangai/Jedi-7B-1080p
+cosmos_reason1_7b: nvidia/Cosmos-Reason1-7B
+gelab_zero_4b: stepfun-ai/GELab-Zero-4B-preview
+octomed_4b: OctoMed/OctoMed-4B
+spatial_ssrl_4b: internlm/Spatial-SSRL-Qwen3VL-4B

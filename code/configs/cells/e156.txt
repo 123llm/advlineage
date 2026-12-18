@@ -1,0 +1,28 @@
+# E1/E2: noise controls and PGD (T: O1 100, O2 100, O3 300)
+MAIN noise O1 2
+MAIN noise O1 4
+MAIN noise O1 8
+MAIN noise O2 4
+MAIN noise O3 4
+MAIN pgd O1 4
+MAIN pgd O1 2
+MAIN pgd O2 4
+MAIN pgd O3 4
+MAIN pgd O1 8
+# E5: methods by attacker knowledge, O1 eps 2 (main) and O2 eps 4
+MAIN lgv O1 2
+MAIN dpa_r O1 2
+MAIN mi_di O1 2
+MAIN rna O1 2
+MAIN sea_fts O1 2
+MAIN pla O1 2
+MAIN lgv O2 4
+MAIN dpa_r O2 4
+MAIN mi_di O2 4
+MAIN rna O2 4
+MAIN sea_fts O2 4
+MAIN pla O2 4
+# E6: drift-knowledge components, O1 eps 2 (source B only)
+MAIN dpa_k O1 2
+MAIN dpa O1 2
+MAIN dpa_noprofile O1 2

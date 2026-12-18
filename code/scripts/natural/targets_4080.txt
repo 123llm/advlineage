@@ -1,0 +1,14 @@
+# Natural-error panel on the RTX 4080 (16 GB): reference B lineage, its sibling, and the two far targets
+# whose weights fit at bf16. Qwen2.5-VL-7B, Qwen2-VL-7B and Qwen3-VL-8B-Thinking do not fit on this card
+# (8.3B params plus dynamic-resolution visual tokens): they belong to the A100 part of this unit.
+# Fast models first, so the ladder is readable before the slow sibling finishes.
+qwen3vl_4b_instruct
+qwen3vl_4b_instruct@C1
+qwen3vl_4b_instruct@C3
+qwen3vl_4b_instruct@C9
+octomed_4b
+spatial_ssrl_4b
+gelab_zero_4b
+llava15_7b
+geochat_7b
+qwen3vl_4b_thinking

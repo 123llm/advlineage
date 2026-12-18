@@ -1,0 +1,4 @@
+# E6: drift-knowledge components, O1 eps 2 (source B only)
+MAIN dpa_k O1 2
+MAIN dpa O1 2
+MAIN dpa_noprofile O1 2

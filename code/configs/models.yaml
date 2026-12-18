@@ -1,0 +1,378 @@
+# Model zoo: family, lineage (shared ancestor weights), post-training type, where the weights live.
+# "lineage" names the public ancestor whose weights the model starts from; null = no ancestor in the zoo.
+# Rungs (R0-R6) are defined per (source, target) pair by advlineage/models/zoo.py from these fields:
+#   same key -> R0; deployment variant of the same weights -> R1; same lineage, post-trained -> R2;
+#   sibling release of the same generation and size -> R3; same family+generation, other size -> R4;
+#   same family, other generation -> R5; other family -> R6.
+# Fields marked "to verify at S5" are claims from model cards that the tensor-level audit must confirm.
+
+defaults:
+  dtype: bfloat16
+  decoding: {do_sample: false, num_beams: 1}
+
+models:
+  qwen25vl_7b:
+    family: qwen-vl
+    generation: "2.5"
+    size: 7b
+    lineage: qwen25vl_7b
+    role: ancestor
+    post_training: none
+    loader: qwen25vl
+    grid: 28            # patch 14 x merge 2 (config.json)
+    machine: [a100, local-eval-nf4]
+  vlaa_thinker_7b:
+    family: qwen-vl
+    generation: "2.5"
+    size: 7b
+    lineage: qwen25vl_7b
+    role: descendant
+    post_training: sft+rl (model card; to verify at S2)
+    reasoning: true
+    loader: qwen25vl
+    grid: 28
+    machine: [a100]
+  deepeyes_7b:
+    family: qwen-vl
+    generation: "2.5"
+    size: 7b
+    lineage: qwen25vl_7b
+    role: descendant
+    post_training: rl (model card; to verify at S2)
+    reasoning: true
+    loader: qwen25vl
+    grid: 28
+    machine: [a100]
+  pixelreasoner_7b:
+    family: qwen-vl
+    generation: "2.5"
+    size: 7b
+    lineage: qwen25vl_7b
+    role: descendant
+    post_training: sft+rl (model card; to verify at S2)
+    reasoning: true
+    loader: qwen25vl
+    grid: 28
+    machine: [a100]
+  minio3_7b:
+    family: qwen-vl
+    generation: "2.5"
+    size: 7b
+    lineage: qwen25vl_7b
+    role: descendant
+    post_training: sft+rl (model card; to verify at S2)
+    reasoning: true
+    loader: qwen25vl
+    grid: 28
+    note: different input-resolution setting than the base (LVLM2 record)
+    machine: [a100]
+  visionr1_7b:
+    family: qwen-vl
+    generation: "2.5"
+    size: 7b
+    lineage: qwen25vl_7b
+    role: descendant
+    post_training: sft+rl (model card; to verify at S2)
+    reasoning: true
+    loader: qwen25vl
+    grid: 28
+    machine: [a100]
+  qwen25vl_3b:
+    family: qwen-vl
+    generation: "2.5"
+    size: 3b
+    lineage: qwen25vl_3b
+    role: ancestor
+    post_training: none
+    loader: qwen25vl
+    grid: 28
+    machine: [a100]
+    local: false
+  qwen2vl_7b:
+    family: qwen-vl
+    generation: "2"
+    size: 7b
+    lineage: qwen2vl_7b
+    role: ancestor
+    post_training: none
+    loader: qwen2vl
+    grid: 28
+    machine: [a100]
+  qwen3vl_4b_instruct:
+    family: qwen-vl
+    generation: "3"
+    size: 4b
+    lineage: qwen3vl_4b            # sibling pair: which one is the ancestor is not published; treated as R3
+    role: sibling
+    post_training: none
+    loader: qwen3vl
+    grid: 32            # patch 16 x merge 2 (config.json)
+    machine: [local]
+  qwen3vl_4b_thinking:
+    family: qwen-vl
+    generation: "3"
+    size: 4b
+    lineage: qwen3vl_4b
+    role: sibling
+    post_training: none
+    reasoning: true
+    loader: qwen3vl
+    grid: 32
+    machine: [local]
+  qwen3vl_8b_thinking:
+    family: qwen-vl
+    generation: "3"
+    size: 8b
+    lineage: qwen3vl_8b
+    role: sibling
+    post_training: none
+    reasoning: true
+    loader: qwen3vl
+    grid: 32
+    machine: [a100]
+  qwen3vl_8b_instruct:
+    family: qwen-vl
+    generation: "3"
+    size: 8b
+    lineage: qwen3vl_8b
+    role: sibling
+    post_training: none
+    loader: qwen3vl
+    grid: 32
+    machine: [a100]
+    local: false
+  internvl25_8b:
+    family: internvl
+    generation: "2.5"
+    size: 8b
+    lineage: internvl25_8b
+    role: ancestor
+    post_training: none
+    loader: internvl
+    machine: [a100]
+  internvl3_8b:
+    family: internvl
+    generation: "3"
+    size: 8b
+    lineage: internvl3_8b
+    role: ancestor
+    post_training: none
+    loader: internvl
+    machine: [a100]
+    local: false
+  llava15_7b:
+    family: llava
+    generation: "1.5"
+    size: 7b
+    lineage: llava15_7b
+    role: ancestor
+    post_training: none
+    loader: llava
+    machine: [a100, t4-fp16]
+  geochat_7b:
+    family: llava
+    generation: "1.5"
+    size: 7b
+    lineage: llava15_7b            # to verify at S5: tensor alignment with llava-1.5-7b (image_size 504 vs 336)
+    role: descendant
+    post_training: lora-merged remote-sensing sft (model card; to verify)
+    loader: llava
+    machine: [a100, t4-fp16]
+  glm41v_9b_thinking:
+    family: glm-v
+    generation: "4.1"
+    size: 9b
+    lineage: glm41v_9b
+    role: ancestor
+    post_training: none
+    reasoning: true
+    loader: glm4v
+    machine: [a100]
+  instructblip_vicuna_7b:
+    family: instructblip
+    generation: "1"
+    size: 7b
+    lineage: instructblip_vicuna_7b
+    role: ancestor
+    post_training: none
+    loader: instructblip
+    machine: [a100, t4-fp16]
+
+  # ---- supplementary public descendants (D10; chosen 2026-11-15 from hf-mirror base_model listings, model cards
+  # name the base; licences permit research use). Kept only if tensor names and shapes match the base after download.
+  olmocr2_7b:
+    family: qwen-vl
+    generation: "2.5"
+    size: 7b
+    lineage: qwen25vl_7b
+    role: descendant
+    post_training: sft+rl, OCR / documents (allenai/olmOCR-2-7B-1025, apache-2.0)
+    loader: qwen25vl
+    grid: 28
+    machine: [cluster]
+  huatuo_vision_7b:
+    family: qwen-vl
+    generation: "2.5"
+    size: 7b
+    lineage: qwen25vl_7b
+    role: descendant
+    post_training: sft, medical (FreedomIntelligence/HuatuoGPT-Vision-7B-Qwen2.5VL, apache-2.0)
+    loader: qwen25vl
+    grid: 28
+    machine: [cluster]
+  xreasoner_7b:
+    family: qwen-vl
+    generation: "2.5"
+    size: 7b
+    lineage: qwen25vl_7b
+    role: descendant
+    post_training: sft+rl on text-only reasoning (microsoft/X-Reasoner-7B, apache-2.0)
+    reasoning: true
+    loader: qwen25vl
+    grid: 28
+    machine: [cluster]
+  jedi_7b:
+    family: qwen-vl
+    generation: "2.5"
+    size: 7b
+    lineage: qwen25vl_7b
+    role: descendant
+    post_training: sft, GUI grounding (xlangai/Jedi-7B-1080p, apache-2.0)
+    loader: qwen25vl
+    grid: 28
+    machine: [cluster]
+  cosmos_reason1_7b:
+    family: qwen-vl
+    generation: "2.5"
+    size: 7b
+    lineage: qwen25vl_7b
+    role: descendant
+    post_training: sft+rl, physical reasoning (nvidia/Cosmos-Reason1-7B, NVIDIA Open Model License)
+    reasoning: true
+    loader: qwen25vl
+    grid: 28
+    machine: [cluster]
+  gelab_zero_4b:
+    family: qwen-vl
+    generation: "3"
+    size: 4b
+    lineage: qwen3vl_4b
+    role: descendant
+    post_training: GUI agent (stepfun-ai/GELab-Zero-4B-preview, apache-2.0)
+    loader: qwen3vl
+    grid: 32
+    machine: [cluster]
+  octomed_4b:
+    family: qwen-vl
+    generation: "3"
+    size: 4b
+    lineage: qwen3vl_4b
+    role: descendant
+    post_training: medical reasoning (OctoMed/OctoMed-4B, apache-2.0)
+    reasoning: true
+    loader: qwen3vl
+    grid: 32
+    machine: [cluster]
+  spatial_ssrl_4b:
+    family: qwen-vl
+    generation: "3"
+    size: 4b
+    lineage: qwen3vl_4b
+    role: descendant
+    post_training: rl, spatial reasoning (internlm/Spatial-SSRL-Qwen3VL-4B, apache-2.0)
+    reasoning: true
+    loader: qwen3vl
+    grid: 32
+    machine: [cluster]
+
+# Deployment variants (rung R1) are generated on the fly from any entry:
+  # ---- Reference C (Pattern Recognition revision, 2026-12): a non-Qwen lineage, Llama-3.2-11B-Vision-Instruct.
+  # The reference weights are the ungated unsloth re-upload; its safetensors are checked against meta-llama by sha256.
+  llama32v_11b:
+    family: llama-vision
+    generation: "3.2"
+    size: 11b
+    lineage: llama32v_11b
+    role: ancestor
+    post_training: none
+    loader: mllama
+    machine: [a100]
+  llavacot_11b:            # Xkev/Llama-3.2V-11B-cot
+    family: llama-vision
+    generation: "3.2"
+    size: 11b
+    lineage: llama32v_11b
+    role: descendant
+    post_training: sft (staged reasoning; LLaVA-CoT)
+    reasoning: true
+    loader: mllama
+    machine: [a100]
+  llamav_o1_11b:            # omkarthawakar/LlamaV-o1
+    family: llama-vision
+    generation: "3.2"
+    size: 11b
+    lineage: llama32v_11b
+    role: descendant
+    post_training: sft (curriculum step-by-step reasoning; LlamaV-o1)
+    reasoning: true
+    loader: mllama
+    machine: [a100]
+  mulberry_llama_11b:            # HuanjinYao/Mulberry_llama_11b
+    family: llama-vision
+    generation: "3.2"
+    size: 11b
+    lineage: llama32v_11b
+    role: descendant
+    post_training: sft (collective MCTS reasoning; Mulberry)
+    reasoning: true
+    loader: mllama
+    machine: [a100]
+  adapt_biomed_11b:            # AdaptLLM/biomed-Llama-3.2-11B-Vision-Instruct
+    family: llama-vision
+    generation: "3.2"
+    size: 11b
+    lineage: llama32v_11b
+    role: descendant
+    post_training: sft (biomedical domain; AdaMLLM)
+    loader: mllama
+    machine: [a100]
+  adapt_food_11b:            # AdaptLLM/food-Llama-3.2-11B-Vision-Instruct
+    family: llama-vision
+    generation: "3.2"
+    size: 11b
+    lineage: llama32v_11b
+    role: descendant
+    post_training: sft (food domain; AdaMLLM)
+    loader: mllama
+    machine: [a100]
+  adapt_rs_11b:            # AdaptLLM/remote-sensing-Llama-3.2-11B-Vision-Instruct
+    family: llama-vision
+    generation: "3.2"
+    size: 11b
+    lineage: llama32v_11b
+    role: descendant
+    post_training: sft (remote-sensing domain; AdaMLLM)
+    loader: mllama
+    machine: [a100]
+  cephalo_11b:            # lamm-mit/Cephalo-Llama-3.2-11B-Vision-Instruct-128k
+    family: llama-vision
+    generation: "3.2"
+    size: 11b
+    lineage: llama32v_11b
+    role: descendant
+    post_training: sft (materials science; Cephalo)
+    loader: mllama
+    machine: [a100]
+
+deployment_variants:
+  - {name: bf16, dtype: bfloat16}
+  - {name: fp16, dtype: float16}
+  - {name: fp32, dtype: float32}
+  - {name: nf4_llm, quant: nf4, skip_modules: [".*visual"]}   # re.match semantics: needs the leading ".*"
+  - {name: nf4_all, quant: nf4, skip_modules: []}
+  - {name: int8_llm, quant: int8, skip_modules: [".*visual"]}
+
+# Main sources (white-box ancestors) of the study
+sources:
+  - qwen25vl_7b          # headline lineage, five public descendants
+  - qwen3vl_4b_instruct  # local lineage: sibling pair + controlled descendants

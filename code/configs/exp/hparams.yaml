@@ -1,0 +1,21 @@
+# Method hyper-parameters. Values here override the defaults in advlineage/run/attack.py.
+# Protocol section 4/5: each method gets one search of at most 12 settings on the dev split and on controlled
+# descendants; the chosen values are written here once and then stay fixed for every test experiment.
+# Status 2026-11-14: dpa, lgv, mi_di searched (scripts/s11_hpsearch.sh, selection scripts/s11_hpselect.py,
+# rule and table in docs/pilot_report.md §8-§9 of the paper project) and FROZEN. Selected DPA variant: dpa_r with
+# the values below (the R branch only; mix is ignored by dpa_r). sea_fts, rna searched and frozen the same day
+# (scripts/s11_hpsearch2.sh). pla searched 2026-12-07 on the cluster (scripts/s11_hpsearch3.sh, job 324966), the
+# one search of section 5 that the lack of a large card had postponed; see the warning on the pla line below.
+sea_fts: {sigma: 0.1}            # frozen 2026-11-14 (0.1 won among 0.1, 0.3, 0.5; paper default 0.3 collapses at eps 2)
+rna: {sigma: 0.01}               # frozen 2026-11-14 (0.01 won among 0.01, 0.03, 0.1)
+# frozen 2026-12-07 (1e-5 won among 1e-5, 1e-4, 1e-3: score 0.766 / 0.486 / 0.190, white-box source ASR
+# 0.878 / 0.633 / 0.408; docs/pilot_report.md §9.4). The paper's default 1e-4 damages the surrogate itself -- the
+# share of items that fail white-box tracks beta exactly -- because D is accumulated over all 356 linear layers.
+# Like SEA-FTS and RNA the winner is the bottom of the range, and per the protocol the range is not widened.
+# The MAIN records made with 1e-4 are kept as evidence under the method name pla_b1e4 (decisions D33): they are in
+# release main_20261207 and in cells.csv, and E5_METHODS in stats/tables.py keeps them out of the reported tables.
+# clip was not searched; one search per method, at most 12 settings, and these three betas are PLA's.
+pla: {beta: 1.0e-5, clip: 5.0e-3}
+mi_di: {momentum: 1.0, diversity_prob: 0.5, diversity_min_scale: 0.9}   # frozen 2026-11-14 (default won, 6 settings)
+lgv: {n: 4, rank: 16}            # frozen 2026-11-14 (n = 4 won among 2, 4, 8)
+dpa: {rank: 16, n_simulated: 8, kappa: 1.0, alpha_max: 1.5, eta: 0.25, mix: "1:1:1"}   # frozen 2026-11-14; use dpa_r
