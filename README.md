@@ -85,3 +85,7 @@ The retest threshold is applied to the reported inheritance rate: a candidate is
 The per-item response records, the training configurations of the controlled descendants and the cell summaries
 that the analysis scripts read are available from the corresponding author upon reasonable request and will be made
 public upon publication. Perturbed images are not released.
+
+## License
+
+The code is released under the MIT License (see `LICENSE`). Models and datasets keep their own licences.
